@@ -1,0 +1,31 @@
+rules:
+  - id: sql-injection-fstring
+    languages: [python]
+    severity: ERROR
+    message: SQL built with an f-string (CWE-89). Use ? parameters.
+    patterns:
+      - pattern: query(f"...")
+  - id: hardcoded-secret-key
+    languages: [python]
+    severity: ERROR
+    message: Hard-coded Flask secret key (CWE-798).
+    pattern: app.secret_key = "..."
+  - id: weak-md5-password
+    languages: [python]
+    severity: WARNING
+    message: MD5 is unsafe for passwords (CWE-327).
+    pattern: hashlib.md5(...)
+  - id: reflected-xss
+    languages: [python]
+    severity: ERROR
+    message: User input placed in HTML without escaping (CWE-79).
+    patterns:
+      - pattern-inside: |
+          $V = request.args.get(...)
+          ...
+      - pattern: return $P + f"...{$V}..."
+  - id: flask-debug-true
+    languages: [python]
+    severity: WARNING
+    message: Debug mode enabled (CWE-489).
+    pattern: app.run(..., debug=True, ...)
