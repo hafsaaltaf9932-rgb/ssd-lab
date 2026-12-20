@@ -8,3 +8,5 @@ def test_other_student_denied():
 
 def test_only_admin_opens_panel():
     assert can_open_admin("admin") and not can_open_admin("student")
+def test_unauthenticated_user_denied():
+    assert not can_view_result(None, "student", 1)
