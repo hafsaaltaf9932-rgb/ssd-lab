@@ -3,3 +3,4 @@ pytest
 pytest-cov
 semgrep
 bandit
+Flask-WTF
